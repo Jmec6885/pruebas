@@ -4293,7 +4293,8 @@ async function limpiarTurnosViejos() {
 }
 
 
-
+const ROLES_MENU_REDUCIDO = ['Supervisor', 'Consulta', 'Contratista'];
+const MODULOS_MENU_REDUCIDO = ['consultasservicios', 'OS Pendientes', 'txycortes'];
 
 // ========================================
 // 🛡️ CONTROL DE VISIBILIDAD POR ROL
@@ -4331,6 +4332,20 @@ function mostrarTablasSegunRol() {
         console.log('✅ Administrador: Todas las tablas visibles');
         return;
     }
+
+// MENÚ REDUCIDO: Supervisor, Consulta y Contratista
+if (ROLES_MENU_REDUCIDO.includes(rol)) {
+    tableOptions.forEach(option => {
+        const action = option.getAttribute('onclick') || '';
+        const modulo = MODULOS_MENU_REDUCIDO.find(m => action.includes(m));
+        const permitido = modulo &&
+            Array.isArray(PERMISOSMODULOS[modulo]) &&
+            PERMISOSMODULOS[modulo].includes(rol);
+        option.style.display = permitido ? 'block' : 'none';
+    });
+    console.log('Menú reducido aplicado para rol', rol);
+    return;
+}
 
    // 🎯 SUPERVISOR - TODO EXCEPTO usuarios y mapa_rutas
 if (rol === 'Supervisor') {
@@ -4544,6 +4559,19 @@ async function incrementarContadorBusquedas() {
     } catch (error) {
         console.error('Error general en contador de búsquedas:', error.message);
     }
+}
+
+
+const CAMPOS_BUSQUEDA_REDUCIDOS = {
+    'consultasservicios': ['Medidor'],
+    'OS Pendientes': ['OSATMO', 'OSSAP']
+};
+
+function filtrarCamposBusquedaPorRol(tabla, fields) {
+    if (!currentUser || currentUser.rol === 'Administrador') return fields;
+    const permitidos = CAMPOS_BUSQUEDA_REDUCIDOS[tabla];
+    if (!permitidos) return fields;
+    return fields.filter(f => permitidos.includes(f.key));
 }
 
     // ========================================
@@ -5770,6 +5798,8 @@ async function logout() {
         console.log('📝 Generando campos estándar para:', selectedTable);
         
         let html = '<div class="search-grid">'; 
+
+config = { ...config, fields: filtrarCamposBusquedaPorRol(selectedTable, config.fields) };
 
         config.fields.forEach(field => {
             // 🚫 FILTRO DE SEGURIDAD: Ocultar búsqueda por NombreCliente para roles no autorizados
