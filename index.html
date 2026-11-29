@@ -4296,6 +4296,12 @@ async function limpiarTurnosViejos() {
 const ROLES_MENU_REDUCIDO = ['Supervisor', 'Consulta', 'Contratista'];
 const MODULOS_MENU_REDUCIDO = ['consultasservicios', 'OS Pendientes', 'txycortes'];
 
+const PERMISOS_MENU_REDUCIDO = {
+    'consultasservicios': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Lectura', 'Poda'],
+    'OS Pendientes': ['Administrador', 'Despacho', 'Supervisor', 'Contratista', 'Consulta'],
+    'txycortes': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Poda', 'Despacho']
+};
+
 // ========================================
 // 🛡️ CONTROL DE VISIBILIDAD POR ROL
 // ========================================
@@ -4338,9 +4344,9 @@ if (ROLES_MENU_REDUCIDO.includes(rol)) {
     tableOptions.forEach(option => {
         const action = option.getAttribute('onclick') || '';
         const modulo = MODULOS_MENU_REDUCIDO.find(m => action.includes(m));
-        const permitido = modulo &&
-            Array.isArray(PERMISOSMODULOS[modulo]) &&
-            PERMISOSMODULOS[modulo].includes(rol);
+        const permitido = !!modulo &&
+            Array.isArray(PERMISOS_MENU_REDUCIDO[modulo]) &&
+            PERMISOS_MENU_REDUCIDO[modulo].includes(rol);
         option.style.display = permitido ? 'block' : 'none';
     });
     console.log('Menú reducido aplicado para rol', rol);
