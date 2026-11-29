@@ -4294,12 +4294,12 @@ async function limpiarTurnosViejos() {
 
 
 const ROLES_MENU_REDUCIDO = ['Supervisor', 'Consulta', 'Contratista'];
-const MODULOS_MENU_REDUCIDO = ['consultasservicios', 'OS Pendientes', 'txycortes'];
+const MODULOS_MENU_REDUCIDO = ['consultas_servicios', 'OS Pendientes', 'tx_y_cortes'];
 
 const PERMISOS_MENU_REDUCIDO = {
-    'consultasservicios': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Lectura', 'Poda'],
+    'consultas_servicios': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Lectura', 'Poda'],
     'OS Pendientes': ['Administrador', 'Despacho', 'Supervisor', 'Contratista', 'Consulta'],
-    'txycortes': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Poda', 'Despacho']
+    'tx_y_cortes': ['Administrador', 'Supervisor', 'Bodega', 'ATTF', 'Contratista', 'Consulta', 'Poda', 'Despacho']
 };
 
 // ========================================
@@ -4569,7 +4569,7 @@ async function incrementarContadorBusquedas() {
 
 
 const CAMPOS_BUSQUEDA_REDUCIDOS = {
-    'consultasservicios': ['Medidor'],
+    'consultas_servicios': ['Medidor'],
     'OS Pendientes': ['OSATMO', 'OSSAP']
 };
 
